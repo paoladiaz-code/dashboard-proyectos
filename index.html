@@ -13,10 +13,10 @@
         /* CSS VARIABLES */
         :root {
             --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0; 
-            --slate-300: #cbd5e1; --slate-500: #64748b; --slate-700: #334155; 
-            --slate-800: #1e293b; --slate-900: #0f172a;
+            --slate-300: #cbd5e1; --slate-400: #94a3b8; --slate-500: #64748b; 
+            --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b; --slate-900: #0f172a;
             --blue-500: #3b82f6; --blue-600: #2563eb; --emerald-500: #10b981; 
-            --red-500: #ef4444; --amber-500: #f59e0b; --purple-500: #8b5cf6;
+            --red-500: #ef4444; --red-600: #dc2626; --amber-500: #f59e0b; --purple-500: #8b5cf6;
             --font-family: 'Inter', system-ui, sans-serif;
             --radius-md: 8px; --radius-lg: 12px;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.1); --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -28,15 +28,21 @@
         svg { width: 20px; height: 20px; flex-shrink: 0; }
 
         /* LAYOUT */
-        .sidebar { width: 260px; background-color: var(--slate-900); color: white; display: flex; flex-direction: column; }
+        .sidebar { width: 260px; background-color: var(--slate-900); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
         .sidebar-header { padding: 24px; border-bottom: 1px solid var(--slate-800); }
-        .nav-menu { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
-        .nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; background: transparent; color: var(--slate-300); font-size: 0.9rem; font-weight: 500; text-align: left; border-radius: var(--radius-md); transition: all 0.2s; cursor: pointer; border:none; }
+        .nav-menu { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+        .nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; background: transparent; color: var(--slate-300); font-size: 0.9rem; font-weight: 500; text-align: left; border-radius: var(--radius-md); transition: all 0.2s; cursor: pointer; border: none; }
         .nav-btn:hover { background-color: var(--slate-800); color: white; }
         .nav-btn.active { background-color: var(--blue-600); color: white; }
 
-        .main-content { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
-        .topbar { background: white; padding: 20px 32px; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-footer { padding: 16px; border-top: 1px solid var(--slate-800); background: rgba(15, 23, 42, 0.65); }
+        .role-badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .role-admin { background: #4c1d95; color: #ddd6fe; }
+        .role-editor { background: #1e3a8a; color: #bfdbfe; }
+        .role-lector { background: #334155; color: #cbd5e1; }
+
+        .main-content { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+        .topbar { background: white; padding: 20px 32px; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
         .scroll-area { flex-grow: 1; overflow-y: auto; padding: 32px; }
         
         .view-section { display: none; animation: fadeIn 0.3s ease-out; }
@@ -44,18 +50,27 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* COMPONENTS */
-        .btn-primary { background: var(--blue-600); color: white; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; border:none;}
-        .btn-secondary { background: var(--slate-200); color: var(--slate-800); padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem; cursor: pointer; border:none;}
+        .btn-primary { background: var(--blue-600); color: white; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; border: none; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-secondary { background: var(--slate-200); color: var(--slate-800); padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; }
+        .btn-secondary:hover { background: var(--slate-300); }
+        .btn-danger { background: var(--red-600); color: white; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; border: none; }
+        .btn-danger:hover { background: #b91c1c; }
         
-        .btn-icon { background: transparent; border: 1px solid var(--slate-200); color: var(--slate-500); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 500; transition: all 0.2s; }
+        .btn-icon { background: transparent; border: 1px solid var(--slate-200); color: var(--slate-600); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.78rem; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
         .btn-icon:hover { background: var(--slate-50); border-color: var(--slate-300); color: var(--blue-600); }
+        .btn-icon-danger { color: var(--red-600); border-color: #fecaca; }
+        .btn-icon-danger:hover { background: #fef2f2; border-color: var(--red-500); color: #991b1b; }
+
+        .actions-cell { text-align: center; white-space: nowrap; }
+        .actions-group { display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
 
         .card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
         .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; color: var(--slate-800); border-bottom: 2px solid var(--slate-100); padding-bottom: 12px; }
         
         /* BULLET CHARTS */
         .bullet-container { margin-bottom: 20px; }
-        .bullet-labels { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--slate-700); }
+        .bullet-labels { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--slate-700); gap: 12px; }
         .bullet-track { position: relative; height: 24px; background-color: var(--slate-200); border-radius: 4px; overflow: hidden; }
         .bullet-real { position: absolute; top: 0; left: 0; height: 100%; border-radius: 4px; transition: width 0.5s ease-out; }
         .bullet-target { position: absolute; top: -4px; bottom: -4px; width: 4px; background-color: var(--slate-900); z-index: 10; border-radius: 2px; }
@@ -73,14 +88,14 @@
 
         /* MASTER/DETAIL BACKLOGS */
         .project-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); overflow: hidden; margin-bottom: 32px; box-shadow: var(--shadow-sm); }
-        .project-card-header { background: var(--slate-50); padding: 20px 24px; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; }
+        .project-card-header { background: var(--slate-50); padding: 18px 20px; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
         .project-card-title h3 { font-size: 1.1rem; font-weight: 700; color: var(--slate-900); }
         .project-card-title p { font-size: 0.85rem; color: var(--slate-500); margin-top: 4px; }
         
         table { width: 100%; border-collapse: collapse; text-align: left; }
-        th { background: white; padding: 12px 24px; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--slate-500); border-bottom: 2px solid var(--slate-200); }
-        td { padding: 12px 24px; font-size: 0.85rem; color: var(--slate-700); border-bottom: 1px solid var(--slate-100); }
-        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: var(--slate-100); }
+        th { background: white; padding: 10px 14px; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--slate-500); border-bottom: 2px solid var(--slate-200); }
+        td { padding: 10px 14px; font-size: 0.85rem; color: var(--slate-700); border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: var(--slate-100); display: inline-block; }
         
         /* GANTT */
         .gantt-wrapper { overflow-x: auto; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); background: white; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
@@ -91,7 +106,7 @@
         .gantt-title { padding: 12px; font-size: 0.85rem; font-weight: 500; border-bottom: 1px solid var(--slate-200); background: white; }
         .gantt-task-title { padding: 8px 12px 8px 32px; font-size: 0.8rem; font-weight: 400; border-bottom: 1px solid var(--slate-100); background: #fdfdfd; color: var(--slate-600); }
         .gantt-track { grid-column: 2 / -1; display: grid; border-bottom: 1px solid var(--slate-200); align-items: center; padding: 4px 0; gap: 2px; }
-        .gantt-bar { height: 22px; border-radius: 4px; color: white; display: flex; align-items: center; padding: 0 8px; font-size: 0.7rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.2s;}
+        .gantt-bar { height: 22px; border-radius: 4px; color: white; display: flex; align-items: center; padding: 0 8px; font-size: 0.7rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.2s; }
         .gantt-bar:hover { transform: scaleY(1.1); }
         
         /* VISTA KANBAN */
@@ -101,15 +116,15 @@
         .kanban-cards { padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; flex: 1; }
         .kanban-card { background: white; border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--slate-200); border-left: 4px solid var(--blue-500); }
         .kanban-card-title { font-weight: 600; font-size: 0.9rem; color: var(--slate-800); margin-bottom: 8px; }
-        .kanban-card-meta { font-size: 0.75rem; color: var(--slate-500); margin-bottom: 4px; display: flex; justify-content: space-between; }
+        .kanban-card-meta { font-size: 0.75rem; color: var(--slate-500); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
         
         /* VISTA AGENDA/CALENDARIO */
         .agenda-list { display: flex; flex-direction: column; gap: 12px; }
-        .agenda-item { display: flex; align-items: center; background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); gap: 24px; }
+        .agenda-item { display: flex; align-items: center; background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); gap: 24px; flex-wrap: wrap; }
         .agenda-date { min-width: 100px; text-align: center; border-right: 1px solid var(--slate-200); padding-right: 16px; }
         .agenda-day { font-size: 1.5rem; font-weight: 700; color: var(--blue-600); }
         .agenda-month { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--slate-500); }
-        .agenda-details { flex: 1; }
+        .agenda-details { flex: 1; min-width: 220px; }
 
         /* COMPONENTE MULTI-SELECT VANILLA */
         .multi-select-container { position: relative; display: inline-block; flex: 1; min-width: 150px; }
@@ -122,13 +137,14 @@
         .multi-select-options label:hover { background: var(--slate-50); }
         .multi-select-options input[type="checkbox"] { margin-right: 8px; cursor: pointer; }
 
-        .loader-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.9); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; gap:10px; }
+        .loader-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.9); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 10px; padding: 16px; }
         .spinner { border: 4px solid var(--slate-200); border-top: 4px solid var(--blue-600); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* TOAST NOTIFICATION */
         .toast { position: fixed; bottom: 24px; right: 24px; background: var(--emerald-500); color: white; padding: 12px 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); font-weight: 500; font-size: 0.9rem; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 10000; display: flex; align-items: center; gap: 8px; }
         .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { background: var(--red-600); }
         
         /* EXPORT DROPDOWN & PRINT STYLES */
         .export-menu { position: relative; display: inline-block; }
@@ -136,6 +152,15 @@
         .export-options.show { display: block; }
         .export-btn { display: block; width: 100%; text-align: left; padding: 10px 15px; border: none; background: white; cursor: pointer; font-size: 0.85rem; color: var(--slate-700); }
         .export-btn:hover { background: var(--slate-50); color: var(--blue-600); }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; height: auto; overflow: auto; }
+            .sidebar { width: 100%; }
+            .nav-menu { flex-direction: row; flex-wrap: wrap; }
+            .nav-btn { width: auto; }
+            .scroll-area { padding: 16px; }
+            .topbar { padding: 16px; }
+        }
         
         @media print {
             .sidebar, .topbar, .filter-bar, button, .export-menu { display: none !important; }
@@ -149,7 +174,7 @@
 <body>
 
     <!-- PANTALLA DE LOGIN SEGURA -->
-    <div id="auth-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; display: flex; justify-content: center; align-items: center; z-index: 99999;">
+    <div id="auth-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; display: flex; justify-content: center; align-items: center; z-index: 99999; padding: 16px;">
         <div style="background: white; padding: 40px; border-radius: 12px; text-align: center; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
             <div style="background: #5b21b6; width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
                 <span style="color: white; font-size: 24px;">📊</span>
@@ -157,7 +182,8 @@
             <h2 style="margin: 0 0 10px; color: #1e293b; font-family: sans-serif;">PMO Dashboard</h2>
             <p style="color: #64748b; font-size: 14px; margin-bottom: 25px; font-family: sans-serif;">Acceso restringido. Por favor, ingresa tu correo corporativo.</p>
             
-            <input type="email" id="login-email" placeholder="admin@latinka.com.pe" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 20px; box-sizing: border-box; font-size: 14px;">
+            <input type="email" id="login-email" placeholder="admin@latinka.com.pe" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; box-sizing: border-box; font-size: 14px;">
+            <div id="login-error" style="display: none; color: #b91c1c; background: #fee2e2; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 12px; text-align: left;"></div>
             
             <button id="login-btn" style="width: 100%; padding: 12px; background: #6d28d9; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">
                 Ingresar al Portafolio
@@ -175,34 +201,41 @@
     <aside class="sidebar">
         <div class="sidebar-header">
             <h2 style="font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px;">ArquiDash PMO</h2>
-            <p style="font-size: 0.75rem; color: var(--slate-500); margin-top: 4px;">Data Driven Portfolio</p>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 4px;">Data Driven Portfolio</p>
         </div>
         <nav class="nav-menu">
-            <button class="nav-btn active" onclick="switchView('view-resumen', 'Resumen Ejecutivo', 'Progreso en tiempo real')">
+            <button class="nav-btn active" data-view="view-resumen" onclick="switchView('view-resumen', 'Resumen Ejecutivo', 'Progreso en tiempo real', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                 Resumen Ejecutivo
             </button>
-            <button class="nav-btn" onclick="switchView('view-proyectos', 'Portafolio de Proyectos', 'Directorio General')">
+            <button class="nav-btn" data-view="view-proyectos" onclick="switchView('view-proyectos', 'Portafolio de Proyectos', 'Directorio General', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                 Portafolio (Proyectos)
             </button>
-            <button class="nav-btn" onclick="switchView('view-roadmap', 'Roadmap (Gantt)', 'Cronograma Estratégico')">
+            <button class="nav-btn" data-view="view-roadmap" onclick="switchView('view-roadmap', 'Roadmap (Gantt)', 'Cronograma Estratégico', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                 Roadmap (Gantt)
             </button>
-            <button class="nav-btn" onclick="switchView('view-kanban', 'Tablero Kanban', 'Estado Operativo')">
+            <button class="nav-btn" data-view="view-kanban" onclick="switchView('view-kanban', 'Tablero Kanban', 'Estado Operativo', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
                 Kanban Board
             </button>
-            <button class="nav-btn" onclick="switchView('view-calendar', 'Agenda', 'Próximos Vencimientos')">
+            <button class="nav-btn" data-view="view-calendar" onclick="switchView('view-calendar', 'Agenda', 'Próximos Vencimientos', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                 Agenda (Vencimientos)
             </button>
-            <button class="nav-btn" onclick="switchView('view-backlogs', 'Backlog de Tareas', 'Gestión de Hitos por Proyecto')">
+            <button class="nav-btn" data-view="view-backlogs" onclick="switchView('view-backlogs', 'Backlog de Tareas', 'Gestión de Hitos por Proyecto', this)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                 Backlog (Lista)
             </button>
         </nav>
+        <div class="sidebar-footer" id="sidebar-user-info" style="display: none;">
+            <div id="user-email-label" style="font-size: 0.78rem; color: var(--slate-200); word-break: break-all; font-weight: 500;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px;">
+                <span id="user-role-badge" class="role-badge role-lector">Solo Lectura</span>
+                <button type="button" onclick="logoutUser()" style="background: var(--slate-800); color: var(--slate-200); border: 1px solid var(--slate-700); padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; cursor: pointer;">Cambiar cuenta</button>
+            </div>
+        </div>
     </aside>
 
     <!-- MAIN -->
@@ -212,7 +245,7 @@
                 <h1 id="header-title" style="font-size: 1.5rem; font-weight: 700;">Resumen Ejecutivo</h1>
                 <p id="header-subtitle" style="font-size: 0.85rem; color: var(--slate-500); margin-top: 4px;">Progreso en tiempo real</p>
             </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <div class="export-menu">
                     <button class="btn-secondary" onclick="document.getElementById('export-list').classList.toggle('show')">
                         📥 Exportar ▼
@@ -236,39 +269,42 @@
 
         <div class="scroll-area">
             
+            <!-- AVISO DE ESTADO DE CONEXIÓN / FUENTE DE DATOS -->
+            <div id="data-source-banner" style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.85rem; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;"></div>
+
             <!-- GLOBAL FILTERS -->
             <div class="filter-bar">
                 <div class="multi-select-container" id="dropdown-pilar">
                     <span class="multi-select-label">Pilar Estratégico</span>
-                    <button class="multi-select-btn" onclick="toggleDropdown('pilar')">
+                    <button class="multi-select-btn" onclick="toggleDropdown('pilar', event)">
                         <span class="selected-text">Todos</span> ▼
                     </button>
                     <div class="multi-select-options" id="options-pilar"></div>
                 </div>
                 <div class="multi-select-container" id="dropdown-iniciativa">
                     <span class="multi-select-label">Iniciativa</span>
-                    <button class="multi-select-btn" onclick="toggleDropdown('iniciativa')">
+                    <button class="multi-select-btn" onclick="toggleDropdown('iniciativa', event)">
                         <span class="selected-text">Todas</span> ▼
                     </button>
                     <div class="multi-select-options" id="options-iniciativa"></div>
                 </div>
                 <div class="multi-select-container" id="dropdown-status">
                     <span class="multi-select-label">Status General</span>
-                    <button class="multi-select-btn" onclick="toggleDropdown('status')">
+                    <button class="multi-select-btn" onclick="toggleDropdown('status', event)">
                         <span class="selected-text">Todos</span> ▼
                     </button>
                     <div class="multi-select-options" id="options-status"></div>
                 </div>
                 <div class="multi-select-container" id="dropdown-canal">
                     <span class="multi-select-label">Canal</span>
-                    <button class="multi-select-btn" onclick="toggleDropdown('canal')">
+                    <button class="multi-select-btn" onclick="toggleDropdown('canal', event)">
                         <span class="selected-text">Todos</span> ▼
                     </button>
                     <div class="multi-select-options" id="options-canal"></div>
                 </div>
                 <div class="multi-select-container" id="dropdown-prioridad">
                     <span class="multi-select-label">Prioridad</span>
-                    <button class="multi-select-btn" onclick="toggleDropdown('prioridad')">
+                    <button class="multi-select-btn" onclick="toggleDropdown('prioridad', event)">
                         <span class="selected-text">Todas</span> ▼
                     </button>
                     <div class="multi-select-options" id="options-prioridad"></div>
@@ -288,7 +324,7 @@
                     </div>
 
                     <div class="card">
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--slate-100); margin-bottom: 16px; padding-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--slate-100); margin-bottom: 16px; padding-bottom: 12px; gap: 12px; flex-wrap: wrap;">
                             <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Avance del Portafolio</h2>
                             <select id="resumen-agrupacion" onchange="renderResumen()" style="padding: 6px 12px; border-radius: var(--radius-md); border: 1px solid var(--slate-300); font-size: 0.85rem; font-weight: 500; cursor: pointer; outline: none; color: var(--slate-700);">
                                 <option value="total">Avance Total (Global)</option>
@@ -323,6 +359,9 @@
             <!-- VIEW 5: PROYECTOS -->
             <section id="view-proyectos" class="view-section">
                 <div style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <button class="btn-secondary btn-editor-only" id="btn-restore-deleted" onclick="restoreDeletedProjects()" style="display: none; align-items: center; gap: 6px;">
+                        ♻️ Restaurar eliminados (0)
+                    </button>
                     <button class="btn-secondary btn-editor-only" id="btn-carga-masiva" onclick="openBatchModal()" style="display: inline-flex; align-items: center; gap: 6px;">
                         📤 Carga Masiva (CSV)
                     </button>
@@ -338,9 +377,9 @@
         </div>
     </main>
 
-    <!-- MODAL AGREGAR TAREA -->
+    <!-- MODAL AGREGAR/EDITAR TAREA -->
     <div id="taskModalOverlay" class="loader-overlay" style="display: none; background: rgba(15, 23, 42, 0.6); align-items: center;">
-        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 400px; box-shadow: var(--shadow-md);">
+        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 100%; max-width: 420px; box-shadow: var(--shadow-md);">
             <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">Agregar Acción / Hito</h3>
             <form onsubmit="event.preventDefault(); saveTask();" style="display: flex; flex-direction: column; gap: 12px;">
                 <div>
@@ -379,7 +418,7 @@
 
     <!-- MODAL AGREGAR/EDITAR PROYECTO -->
     <div id="projectModalOverlay" class="loader-overlay" style="display: none; background: rgba(15, 23, 42, 0.6); align-items: center;">
-        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 500px; box-shadow: var(--shadow-md);">
+        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 100%; max-width: 500px; box-shadow: var(--shadow-md);">
             <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;" id="projectModalTitle">Agregar Proyecto</h3>
             <form onsubmit="event.preventDefault(); saveProject();" style="display: flex; flex-direction: column; gap: 12px;">
                 <div>
@@ -428,9 +467,24 @@
         </div>
     </div>
 
+    <!-- MODAL CONFIRMACIÓN DE ELIMINACIÓN -->
+    <div id="deleteConfirmOverlay" class="loader-overlay" style="display: none; background: rgba(15, 23, 42, 0.65); align-items: center;">
+        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 100%; max-width: 440px; box-shadow: var(--shadow-md);">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">🗑️</div>
+                <h3 id="delete-modal-title" style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);">Confirmar eliminación</h3>
+            </div>
+            <p id="delete-modal-message" style="font-size: 0.9rem; color: var(--slate-600); line-height: 1.5; margin-bottom: 20px;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                <button type="button" class="btn-danger" onclick="executePendingDelete()">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL GESTIÓN DE ACCESOS (ADMIN) -->
     <div id="accessModalOverlay" class="loader-overlay" style="display: none; background: rgba(15, 23, 42, 0.6); align-items: center;">
-        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 400px; box-shadow: var(--shadow-md);">
+        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 100%; max-width: 420px; box-shadow: var(--shadow-md);">
             <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--slate-900);">Gestión de Editores</h3>
             <p style="font-size: 0.8rem; color: var(--slate-500); margin-bottom: 16px;">Agrega los correos corporativos que tendrán permisos para crear proyectos y modificar hitos operacionales.</p>
             
@@ -440,9 +494,7 @@
             </div>
             
             <label style="font-size: 0.75rem; font-weight: 600; color: var(--slate-700); text-transform: uppercase;">Editores Actuales:</label>
-            <div style="max-height: 200px; overflow-y: auto; border: 1px solid var(--slate-200); border-radius: 4px; padding: 8px; margin-top: 4px;" id="editors-list">
-                <!-- Se inyecta la lista con JS -->
-            </div>
+            <div style="max-height: 200px; overflow-y: auto; border: 1px solid var(--slate-200); border-radius: 4px; padding: 8px; margin-top: 4px;" id="editors-list"></div>
             
             <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
                 <button type="button" class="btn-secondary" onclick="closeAccessModal()">Cerrar Panel</button>
@@ -452,7 +504,7 @@
 
     <!-- MODAL CARGA MASIVA DE PROYECTOS (BATCH) -->
     <div id="batchModalOverlay" class="loader-overlay" style="display: none; background: rgba(15, 23, 42, 0.6); align-items: center;">
-        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 92%; max-width: 560px; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto;">
+        <div style="background: white; padding: 24px; border-radius: var(--radius-lg); width: 100%; max-width: 560px; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto;">
             <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--slate-900);">Carga Masiva de Proyectos (Batch)</h3>
             <p style="font-size: 0.85rem; color: var(--slate-500); margin-bottom: 16px;">Importa múltiples proyectos al portafolio usando nuestra plantilla estándar. Para asignar varios canales a un proyecto, sepáralos con una barra inclinada (ej. <b>Digital / Operado</b>).</p>
 
@@ -522,13 +574,16 @@
             filteredData: [], 
             proyectosAgrupados: {}, 
             tareas: {}, 
+            deletedProjects: [],
             activeFilters: { pilar: [], iniciativa: [], status: [], canal: [], prioridad: [] }, 
             editingTaskIndex: null, 
             currentProjectForModal: null, 
             ganttViewMode: 'weeks', 
             editingProjectData: null, 
             currentUser: null,
-            editors: []
+            editors: [],
+            pendingDelete: null,
+            dataSource: 'sheets'
         };
 
         const fallbackData = [
@@ -537,31 +592,236 @@
             { pilar: "Mayor acceso, mejor experiencia", iniciativa: "Aumentar acceso al juego", proyecto: "Suscripción para Kábala y Ganadiario", canales: ["Digital"], prioridad: "Alta", status: "1Q" }
         ];
 
+        // Utilidades seguras para evitar roturas de HTML/JS por comillas en nombres
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJs(str) {
+            return String(str ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;');
+        }
+
         function saveLocalData() {
-            localStorage.setItem('pmo_tareas_v1', JSON.stringify(appState.tareas));
-            const localProjects = appState.data.filter(p => p.isLocal);
-            localStorage.setItem('pmo_proyectos_locales_v1', JSON.stringify(localProjects));
+            try {
+                localStorage.setItem('pmo_tareas_v1', JSON.stringify(appState.tareas));
+                const localProjects = appState.data.filter(p => p.isLocal);
+                localStorage.setItem('pmo_proyectos_locales_v1', JSON.stringify(localProjects));
+                localStorage.setItem('pmo_proyectos_eliminados_v1', JSON.stringify(appState.deletedProjects));
+            } catch (err) {
+                console.error("Error guardando en localStorage:", err);
+            }
         }
 
         function loadLocalData() {
-            const savedTasks = localStorage.getItem('pmo_tareas_v1');
-            if (savedTasks) {
-                const parsedTasks = JSON.parse(savedTasks);
-                for (const [project, tasks] of Object.entries(parsedTasks)) {
-                    if (!appState.tareas[project]) appState.tareas[project] = [];
-                    appState.tareas[project] = tasks;
+            try {
+                const savedDeleted = localStorage.getItem('pmo_proyectos_eliminados_v1');
+                if (savedDeleted) {
+                    appState.deletedProjects = JSON.parse(savedDeleted) || [];
+                    if (appState.deletedProjects.length > 0) {
+                        appState.data = appState.data.filter(p => !appState.deletedProjects.includes(p.proyecto));
+                    }
                 }
-            }
-            
-            const savedProjects = localStorage.getItem('pmo_proyectos_locales_v1');
-            if (savedProjects) {
-                const localProjs = JSON.parse(savedProjects);
-                localProjs.reverse().forEach(lp => {
-                    if(!appState.data.find(d => d.proyecto === lp.proyecto)) {
-                        appState.data.unshift(lp);
+
+                const savedTasks = localStorage.getItem('pmo_tareas_v1');
+                if (savedTasks) {
+                    const parsedTasks = JSON.parse(savedTasks);
+                    for (const [project, tasks] of Object.entries(parsedTasks)) {
+                        if (!appState.deletedProjects.includes(project)) {
+                            appState.tareas[project] = tasks;
+                        }
+                    }
+                }
+                
+                const savedProjects = localStorage.getItem('pmo_proyectos_locales_v1');
+                if (savedProjects) {
+                    const localProjs = JSON.parse(savedProjects);
+                    localProjs.reverse().forEach(lp => {
+                        if (!appState.deletedProjects.includes(lp.proyecto) && !appState.data.find(d => d.proyecto === lp.proyecto)) {
+                            appState.data.unshift(lp);
+                        }
+                    });
+                }
+
+                // Recuperar proyectos que tengan hitos en memoria local pero no figuren en appState.data
+                Object.keys(appState.tareas).forEach(projName => {
+                    if (
+                        projName &&
+                        !appState.deletedProjects.includes(projName) &&
+                        !appState.data.find(d => d.proyecto === projName) &&
+                        Array.isArray(appState.tareas[projName]) &&
+                        appState.tareas[projName].length > 0
+                    ) {
+                        appState.data.push({
+                            pilar: 'Recuperado de Memoria Local',
+                            iniciativa: 'Portafolio Local',
+                            proyecto: projName,
+                            canales: ['Digital'],
+                            prioridad: 'Media',
+                            status: 'Backlog',
+                            isLocal: true
+                        });
                     }
                 });
+            } catch (err) {
+                console.error("Error cargando datos locales:", err);
             }
+        }
+        // Carga alternativa vía JSONP para sortear bloqueos CORS de Google Sheets
+        function fetchGoogleSheetJSONP(sheetId) {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__pmoGvizCallback_' + Date.now();
+                const script = document.createElement('script');
+                const timeout = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Tiempo de espera agotado al conectar con Google Sheets'));
+                }, 10000);
+
+                function cleanup() {
+                    clearTimeout(timeout);
+                    delete window[callbackName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[callbackName] = (json) => {
+                    cleanup();
+                    resolve(json);
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('Error de red al cargar Google Sheets vía JSONP'));
+                };
+
+                script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:${callbackName}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        function parseGoogleSheetJson(json) {
+            const rows = (json && json.table && Array.isArray(json.table.rows)) ? json.table.rows : [];
+            if (rows.length === 0) return [];
+
+            const getCell = (row, idx) => {
+                if (!row || !row.c || !row.c[idx]) return '';
+                const cell = row.c[idx];
+                if (cell.v !== null && cell.v !== undefined && String(cell.v).trim() !== '') return String(cell.v).trim();
+                if (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') return String(cell.f).trim();
+                return '';
+            };
+
+            const mapCanales = (rawStr) => {
+                if (!rawStr || rawStr === '-') return ['Todos'];
+                const str = rawStr.toLowerCase();
+                const results = new Set();
+                if (str.includes('todos')) return ['Todos'];
+                if (str.includes('digital') || str.includes('web') || str.includes('whatsapp')) results.add('Digital');
+                if (str.includes('operado')) results.add('Operado');
+                if (str.includes('inlane')) results.add('Inlane');
+                if (str.includes('agente')) results.add('Agente');
+                if (results.size === 0) results.add('Otros');
+                return Array.from(results);
+            };
+
+            // Detectar si la fila 0 es encabezado para no perder el primer proyecto
+            const firstProjCell = getCell(rows[0], 2).toLowerCase();
+            const firstPilarCell = getCell(rows[0], 0).toLowerCase();
+            const startIdx = (firstProjCell.includes('proyecto') || firstPilarCell.includes('pilar')) ? 1 : 0;
+
+            let lastPilar = 'Sin Pilar';
+            let lastIniciativa = 'Sin Iniciativa';
+
+            return rows.slice(startIdx).map(row => {
+                const rawPilar = getCell(row, 0);
+                const rawIniciativa = getCell(row, 1);
+                const rawProyecto = getCell(row, 2);
+
+                if (rawPilar) lastPilar = rawPilar;
+                if (rawIniciativa) lastIniciativa = rawIniciativa;
+
+                return {
+                    pilar: rawPilar || lastPilar,
+                    iniciativa: rawIniciativa || lastIniciativa,
+                    proyecto: rawProyecto || 'Sin Nombre',
+                    canales: mapCanales(getCell(row, 4)),
+                    prioridad: getCell(row, 5) || 'Media',
+                    status: getCell(row, 6) || 'Backlog'
+                };
+            }).filter(row => row.proyecto !== 'Sin Nombre' && row.proyecto.toLowerCase() !== 'proyecto');
+        }
+
+        async function fetchGoogleSheetData() {
+            const sheetId = '1lXvceKy-lpRsoQ8KpNVTifewwMrqYEePz-055XdTu6M';
+            const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json`;
+            
+            try {
+                let json = null;
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const text = await response.text();
+                    const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                    json = JSON.parse(jsonStr);
+                } catch (fetchErr) {
+                    console.warn("Fetch directo falló, intentando vía JSONP...", fetchErr);
+                    json = await fetchGoogleSheetJSONP(sheetId);
+                }
+
+                const parsedRows = parseGoogleSheetJson(json);
+                if (parsedRows.length > 0) {
+                    appState.data = parsedRows;
+                    appState.dataSource = 'sheets';
+                } else {
+                    throw new Error('Google Sheets no devolvió filas válidas');
+                }
+            } catch (error) {
+                console.warn("Fallo lectura de Sheets. Usando Fallback Data local.", error);
+                appState.data = fallbackData.map(item => ({ ...item, canales: [...item.canales] }));
+                appState.dataSource = 'fallback';
+            }
+        }
+
+        function updateDataSourceBanner() {
+            const banner = document.getElementById('data-source-banner');
+            const restoreBtn = document.getElementById('btn-restore-deleted');
+
+            if (restoreBtn) {
+                if (appState.deletedProjects.length > 0 && appState.currentUser?.role !== 'lector') {
+                    restoreBtn.style.display = 'inline-flex';
+                    restoreBtn.innerText = `♻️ Restaurar eliminados (${appState.deletedProjects.length})`;
+                } else {
+                    restoreBtn.style.display = 'none';
+                }
+            }
+
+            if (!banner) return;
+
+            if (appState.dataSource === 'fallback') {
+                banner.style.display = 'flex';
+                banner.style.background = '#fef3c7';
+                banner.style.border = '1px solid #f59e0b';
+                banner.style.color = '#92400e';
+                banner.innerHTML = `
+                    <div>⚠️ <b>No se pudo conectar con Google Sheets</b> (verifica que la hoja siga compartida como "Cualquier persona con el enlace puede ver"). Mostrando <b>${appState.data.length} proyecto(s)</b> disponibles localmente.</div>
+                    <button type="button" class="btn-secondary" onclick="syncData()" style="padding: 6px 12px; font-size: 0.8rem;">Reintentar conexión</button>
+                `;
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        function restoreDeletedProjects() {
+            appState.deletedProjects = [];
+            localStorage.setItem('pmo_proyectos_eliminados_v1', JSON.stringify([]));
+            syncData();
+            showToast("Proyectos eliminados restaurados");
         }
 
         function applyDigitalTemplate() {
@@ -601,22 +861,26 @@
             const authOverlay = document.getElementById('auth-overlay');
             const loginBtn = document.getElementById('login-btn');
             const emailInput = document.getElementById('login-email');
+            const loginError = document.getElementById('login-error');
             
-            // Cargar lista de editores desde la memoria
-            const savedEditors = localStorage.getItem('pmo_editors_v1');
-            if (savedEditors) appState.editors = JSON.parse(savedEditors);
+            try {
+                const savedEditors = localStorage.getItem('pmo_editors_v1');
+                if (savedEditors) appState.editors = JSON.parse(savedEditors);
+            } catch (e) {
+                appState.editors = [];
+            }
 
             document.getElementById('loader').style.display = 'none';
 
             function procesarLogin() {
                 const email = emailInput.value.trim().toLowerCase();
                 if (email.endsWith('@latinka.com.pe')) {
-                    
+                    if (loginError) loginError.style.display = 'none';
                     let userRole = 'lector';
                     if (email === 'admin@latinka.com.pe') {
-                        userRole = 'admin'; // El dueño
+                        userRole = 'admin';
                     } else if (appState.editors.includes(email) || email.startsWith('editor')) {
-                        userRole = 'editor'; // Los delegados
+                        userRole = 'editor';
                     }
 
                     localStorage.setItem('pmo_user_role', userRole);
@@ -626,26 +890,45 @@
                     aplicarRolesUI(userRole);
                     iniciarDashboard(); 
                 } else {
-                    alert('Acceso denegado. Debes utilizar una cuenta corporativa válida (@latinka.com.pe).');
+                    if (loginError) {
+                        loginError.innerText = 'Acceso denegado. Debes utilizar una cuenta corporativa válida (@latinka.com.pe).';
+                        loginError.style.display = 'block';
+                    }
                 }
             }
 
-            if(loginBtn) loginBtn.addEventListener('click', procesarLogin);
-            if(emailInput) emailInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') procesarLogin(); });
+            if (loginBtn) loginBtn.addEventListener('click', procesarLogin);
+            if (emailInput) emailInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') procesarLogin(); });
         });
 
         function aplicarRolesUI(role) {
-            if (!appState.currentUser) appState.currentUser = { role: role };
+            if (!appState.currentUser) appState.currentUser = { email: '', role: role };
             appState.currentUser.role = role;
-            
-            // Si es Admin, mostrar el botón de Accesos
-            if (role === 'admin') {
-                const btnAccess = document.getElementById('btn-admin-access');
-                if(btnAccess) btnAccess.style.display = 'inline-flex';
+
+            // Mostrar usuario y rol en la barra lateral
+            const userInfoBox = document.getElementById('sidebar-user-info');
+            const emailLabel = document.getElementById('user-email-label');
+            const roleBadge = document.getElementById('user-role-badge');
+            if (userInfoBox && emailLabel && roleBadge) {
+                userInfoBox.style.display = 'block';
+                emailLabel.innerText = appState.currentUser.email || '';
+                roleBadge.className = 'role-badge ' + (role === 'admin' ? 'role-admin' : role === 'editor' ? 'role-editor' : 'role-lector');
+                roleBadge.innerText = role === 'admin' ? 'Admin' : role === 'editor' ? 'Editor' : 'Solo Lectura';
             }
+            
+            // Mostrar/ocultar botón de Accesos
+            const btnAccess = document.getElementById('btn-admin-access');
+            if (btnAccess) {
+                btnAccess.style.display = role === 'admin' ? 'inline-flex' : 'none';
+            }
+
+            // Limpiar reglas previas de modo lector si se cambia de cuenta
+            const existingLectorStyle = document.getElementById('lector-role-style');
+            if (existingLectorStyle) existingLectorStyle.remove();
 
             if (role === 'lector') {
                 const style = document.createElement('style');
+                style.id = 'lector-role-style';
                 style.innerHTML = `
                     .btn-primary { display: none !important; } 
                     .btn-icon { display: none !important; } 
@@ -656,17 +939,31 @@
             }
         }
 
+        function logoutUser() {
+            appState.currentUser = null;
+            const authOverlay = document.getElementById('auth-overlay');
+            const emailInput = document.getElementById('login-email');
+            const loginError = document.getElementById('login-error');
+            if (loginError) loginError.style.display = 'none';
+            if (authOverlay) authOverlay.style.display = 'flex';
+            if (emailInput) {
+                emailInput.value = '';
+                emailInput.focus();
+            }
+        }
+
         async function iniciarDashboard() {
             const loader = document.getElementById('loader');
             try {
                 loader.style.display = 'flex';
                 await fetchGoogleSheetData();
-                processDataStructure();
                 loadLocalData(); 
+                processDataStructure();
                 applyDigitalTemplate(); 
                 renderAllViews();
             } catch (error) {
                 console.error("Error crítico al renderizar el dashboard:", error);
+                showToast("Error al inicializar el dashboard", true);
             } finally {
                 setTimeout(() => { 
                     loader.style.display = 'none'; 
@@ -674,62 +971,22 @@
             }
         }
 
-        async function fetchGoogleSheetData() {
-            const sheetId = '1lXvceKy-lpRsoQ8KpNVTifewwMrqYEePz-055XdTu6M';
-            const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json`;
-            
-            try {
-                const response = await fetch(url);
-                const text = await response.text();
-                const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-                const json = JSON.parse(jsonStr);
-                
-                const mapCanales = (rawStr) => {
-                    if(!rawStr || rawStr === '-') return ['Todos'];
-                    let str = rawStr.toLowerCase();
-                    let results = new Set();
-                    if(str.includes('todos')) return ['Todos'];
-                    if(str.includes('digital') || str.includes('web') || str.includes('whatsapp')) results.add('Digital');
-                    if(str.includes('operado')) results.add('Operado');
-                    if(str.includes('inlane')) results.add('Inlane');
-                    if(str.includes('agente')) results.add('Agente');
-                    if(results.size === 0) results.add('Otros');
-                    return Array.from(results);
-                };
-                
-                appState.data = json.table.rows.slice(1).map(row => {
-                    return {
-                        pilar: row.c[0] ? row.c[0].v : 'Sin Pilar',
-                        iniciativa: row.c[1] ? row.c[1].v : 'Sin Iniciativa',
-                        proyecto: row.c[2] ? row.c[2].v : 'Sin Nombre',
-                        canales: row.c[4] ? mapCanales(row.c[4].v) : ['Todos'],
-                        prioridad: row.c[5] ? row.c[5].v : 'Media',
-                        status: row.c[6] ? row.c[6].v : 'Backlog'
-                    };
-                }).filter(row => row.proyecto !== 'Sin Nombre'); 
-
-            } catch (error) {
-                console.warn("Fallo lectura de Sheets (posible CORS). Usando Fallback Data local.");
-                appState.data = fallbackData;
-            }
-        }
-
         function processDataStructure() {
             appState.proyectosAgrupados = {};
             appState.filteredData = [...appState.data];
             appState.data.forEach(item => {
-                if(!appState.tareas[item.proyecto]) appState.tareas[item.proyecto] = [];
+                if (!appState.tareas[item.proyecto]) appState.tareas[item.proyecto] = [];
             });
             populateFilters();
         }
 
-        function toggleDropdown(filterType) {
+        function toggleDropdown(filterType, evt) {
             const dropdown = document.getElementById(`options-${filterType}`);
             document.querySelectorAll('.multi-select-options').forEach(el => {
                 if(el.id !== `options-${filterType}`) el.classList.remove('active');
             });
             dropdown.classList.toggle('active');
-            event.stopPropagation();
+            if (evt) evt.stopPropagation();
         }
 
         document.addEventListener('click', (e) => {
@@ -760,8 +1017,9 @@
             const container = document.getElementById(`options-${filterType}`);
             container.innerHTML = '';
             uniqueValues.forEach(value => {
+                const checked = appState.activeFilters[filterType].includes(value) ? 'checked' : '';
                 const label = document.createElement('label');
-                label.innerHTML = `<input type="checkbox" value="${value}" onchange="handleCheckboxChange('${filterType}')"> ${value}`;
+                label.innerHTML = `<input type="checkbox" value="${escapeHtml(value)}" ${checked} onchange="handleCheckboxChange('${filterType}')"> ${escapeHtml(value)}`;
                 container.appendChild(label);
             });
         }
@@ -820,24 +1078,30 @@
             document.getElementById('loader').style.display = 'flex';
             appState.data = [];
             await fetchGoogleSheetData();
-            processDataStructure();
             loadLocalData(); 
+            processDataStructure();
             applyDigitalTemplate(); 
-            renderAllViews();
+            applyFilters();
             document.getElementById('loader').style.display = 'none';
             showToast("Datos sincronizados con Google Sheets y Memoria Local");
         }
 
-        function showToast(message) {
+        function showToast(message, isError = false) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-message').innerText = message;
+            toast.classList.toggle('error', isError);
             toast.classList.add('show');
             setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
 
         function renderAllViews() {
-            renderResumen(); renderRoadmap(); renderKanban();
-            renderCalendar(); renderProyectos(); renderBacklogTasks();
+            updateDataSourceBanner();
+            renderResumen();
+            renderRoadmap();
+            renderKanban();
+            renderCalendar();
+            renderProyectos();
+            renderBacklogTasks();
         }
         
         function renderResumen() {
@@ -973,7 +1237,7 @@
                 html += `
                     <div class="bullet-container">
                         <div class="bullet-labels">
-                            <span>${groupName}</span>
+                            <span>${escapeHtml(groupName)}</span>
                             <span><span style="color: var(--slate-900);">${porcentajeReal}% Real</span> / ${porcentajeEsperado}% Meta</span>
                         </div>
                         <div class="bullet-track">
@@ -989,6 +1253,7 @@
         }
 
         function getPilarColor(pilarName) {
+            if(!pilarName) return 'bg-blue';
             if(pilarName.includes('Oferta')) return 'bg-amber';
             if(pilarName.includes('Acceso') || pilarName.includes('Experiencia')) return 'bg-emerald';
             return 'bg-blue';
@@ -1042,9 +1307,9 @@
                 
                 html += `
                 <div class="gantt-row">
-                    <div class="gantt-title" title="${item.iniciativa}" onclick="toggleGanttTasks(${pIdx})" style="cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none;">
+                    <div class="gantt-title" title="${escapeHtml(item.iniciativa)}" onclick="toggleGanttTasks(${pIdx})" style="cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none;">
                         <span id="icon-gantt-${pIdx}" style="font-size: 0.6rem; color: var(--slate-500); transition: transform 0.2s;">▼</span> 
-                        <strong>${item.proyecto}</strong>
+                        <strong>${escapeHtml(item.proyecto)}</strong>
                     </div>
                     <div class="gantt-track" style="background: var(--slate-50); grid-template-columns: repeat(${totalCols}, 1fr);"></div>
                 </div>`;
@@ -1075,10 +1340,10 @@
                     
                     html += `
                     <div class="gantt-row">
-                        <div class="gantt-task-title">↳ ${tarea.nombre}</div>
+                        <div class="gantt-task-title">↳ ${escapeHtml(tarea.nombre)}</div>
                         <div class="gantt-track" style="grid-template-columns: repeat(${totalCols}, 1fr);">
-                            <div class="gantt-bar ${colorClass}" style="grid-column: ${colStart} / span ${colSpan};" title="${tarea.fechaInicio} - ${tarea.fechaFin} | Resp: ${tarea.responsable}">
-                                ${tarea.estado}
+                            <div class="gantt-bar ${colorClass}" style="grid-column: ${colStart} / span ${colSpan};" title="${escapeHtml(tarea.fechaInicio)} - ${escapeHtml(tarea.fechaFin)} | Resp: ${escapeHtml(tarea.responsable)}">
+                                ${escapeHtml(tarea.estado)}
                             </div>
                         </div>
                     </div>`;
@@ -1121,24 +1386,31 @@
             }
 
             for (const [pilar, iniciativas] of Object.entries(grouped)) {
-                html += `<h2 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-800); margin: 24px 0 16px; border-bottom: 2px solid var(--slate-200); padding-bottom: 8px;">Pilar: ${pilar}</h2>`;
+                html += `<h2 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-800); margin: 24px 0 16px; border-bottom: 2px solid var(--slate-200); padding-bottom: 8px;">Pilar: ${escapeHtml(pilar)}</h2>`;
                 
                 for (const [iniciativa, proyectos] of Object.entries(iniciativas)) {
-                    let tableRows = proyectos.map(proj => `
+                    let tableRows = proyectos.map(proj => {
+                        const safeProjJs = escapeJs(proj.proyecto);
+                        return `
                         <tr>
-                            <td style="font-weight: 500;">${proj.proyecto}</td>
-                            <td><span class="status-badge" style="background:#dbeafe; color:#1e40af;">${proj.canales.join(', ')}</span></td>
-                            <td>${proj.prioridad}</td>
-                            <td><span class="status-badge bg-slate-200" style="background:#e2e8f0;">${proj.status || 'Backlog'}</span></td>
-                            ${isLector ? '' : `<td style="text-align: center;"><button class="btn-icon" onclick="openProjectModal('${proj.proyecto.replace(/'/g, "\\'")}')">✏️ Editar</button></td>`}
+                            <td style="font-weight: 500;">${escapeHtml(proj.proyecto)}</td>
+                            <td><span class="status-badge" style="background:#dbeafe; color:#1e40af;">${escapeHtml(proj.canales.join(', '))}</span></td>
+                            <td>${escapeHtml(proj.prioridad)}</td>
+                            <td><span class="status-badge" style="background:#e2e8f0;">${escapeHtml(proj.status || 'Backlog')}</span></td>
+                            ${isLector ? '' : `<td class="actions-cell">
+                                <div class="actions-group">
+                                    <button class="btn-icon" onclick="openProjectModal('${safeProjJs}')" title="Editar Proyecto">✏️ Editar</button>
+                                    <button class="btn-icon btn-icon-danger" onclick="requestDeleteProject('${safeProjJs}')" title="Eliminar Proyecto">🗑️ Eliminar</button>
+                                </div>
+                            </td>`}
                         </tr>
-                    `).join('');
+                    `}).join('');
 
                     html += `
                     <div class="project-card">
                         <div class="project-card-header">
                             <div>
-                                <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);">Iniciativa: ${iniciativa}</h3>
+                                <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);">Iniciativa: ${escapeHtml(iniciativa)}</h3>
                             </div>
                         </div>
                         <div style="overflow-x: auto;">
@@ -1176,27 +1448,29 @@
 
             let html = '';
             for (const [key, col] of Object.entries(columnas)) {
-                let cardsHtml = col.tasks.map(t => `
+                let cardsHtml = col.tasks.map(t => {
+                    const safeProjJs = escapeJs(t.project);
+                    return `
                     <div class="kanban-card" style="border-left-color: ${col.color};">
                         <div class="kanban-card-meta">
-                            <span style="font-weight: 600; color: var(--blue-600);">${t.project}</span>
+                            <span style="font-weight: 600; color: var(--blue-600);">${escapeHtml(t.project)}</span>
                         </div>
-                        <div class="kanban-card-title">${t.nombre}</div>
+                        <div class="kanban-card-title">${escapeHtml(t.nombre)}</div>
                         <div class="kanban-card-meta">
-                            <span>👤 ${t.responsable}</span>
-                            <span>📅 ${t.fechaFin}</span>
+                            <span>👤 ${escapeHtml(t.responsable)}</span>
+                            <span>📅 ${escapeHtml(t.fechaFin)}</span>
                         </div>
                         ${isLector ? 
-                            `<div style="margin-top: 8px; font-size: 0.75rem; font-weight: 600; color: var(--slate-500);">Estado: ${t.estado}</div>` 
+                            `<div style="margin-top: 8px; font-size: 0.75rem; font-weight: 600; color: var(--slate-500);">Estado: ${escapeHtml(t.estado)}</div>` 
                             :
-                            `<select onchange="actualizarEstadoTarea('${t.project.replace(/'/g, "\\'")}', ${t.index}, this.value); renderAllViews();" style="width: 100%; padding: 4px; margin-top: 8px; border: 1px solid var(--slate-300); border-radius: 4px; font-size: 0.75rem;">
+                            `<select onchange="actualizarEstadoTarea('${safeProjJs}', ${t.index}, this.value); renderAllViews();" style="width: 100%; padding: 4px; margin-top: 8px; border: 1px solid var(--slate-300); border-radius: 4px; font-size: 0.75rem;">
                                 <option ${t.estado === 'Backlog' ? 'selected' : ''}>Backlog</option>
                                 <option ${t.estado === 'En Progreso' ? 'selected' : ''}>En Progreso</option>
                                 <option ${t.estado === 'Completado' ? 'selected' : ''}>Completado</option>
                             </select>`
                         }
                     </div>
-                `).join('');
+                `}).join('');
 
                 if (cardsHtml === '') cardsHtml = `<p style="text-align: center; color: var(--slate-400); font-size: 0.85rem; padding: 20px;">Sin tareas</p>`;
 
@@ -1239,6 +1513,7 @@
             let html = allTasks.map(t => {
                 const isLate = t.dateObj < new Date();
                 const dateColor = isLate ? 'var(--red-500)' : 'var(--blue-600)';
+                const safeProjJs = escapeJs(t.project);
                 
                 return `
                 <div class="agenda-item">
@@ -1247,13 +1522,13 @@
                         <div class="agenda-month">${monthNames[t.dateObj.getMonth()]} ${t.dateObj.getFullYear()}</div>
                     </div>
                     <div class="agenda-details">
-                        <div style="font-size: 0.8rem; font-weight: 600; color: var(--slate-500); text-transform: uppercase;">${t.project}</div>
-                        <div style="font-size: 1rem; font-weight: 600; color: var(--slate-900); margin: 4px 0;">${t.nombre}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-600);">Resp: <strong>${t.responsable}</strong> | Estado: <span class="status-badge">${t.estado}</span></div>
+                        <div style="font-size: 0.8rem; font-weight: 600; color: var(--slate-500); text-transform: uppercase;">${escapeHtml(t.project)}</div>
+                        <div style="font-size: 1rem; font-weight: 600; color: var(--slate-900); margin: 4px 0;">${escapeHtml(t.nombre)}</div>
+                        <div style="font-size: 0.85rem; color: var(--slate-600);">Resp: <strong>${escapeHtml(t.responsable)}</strong> | Estado: <span class="status-badge">${escapeHtml(t.estado)}</span></div>
                         ${isLate ? `<div style="color: var(--red-500); font-size: 0.75rem; font-weight: 700; margin-top: 4px;">⚠️ Vencido</div>` : ''}
                     </div>
                     <div>
-                        <button class="btn-icon" onclick="switchView('view-backlogs', 'Backlog de Tareas', 'Gestión de Hitos'); ${!isLector ? `openTaskModal(${t.index}, '${t.project.replace(/'/g, "\\'")}')` : ''}">${isLector ? 'Ver Detalle' : 'Ver / Editar'}</button>
+                        <button class="btn-icon" onclick="switchView('view-backlogs', 'Backlog de Tareas', 'Gestión de Hitos por Proyecto'); ${!isLector ? `openTaskModal(${t.index}, '${safeProjJs}')` : ''}">${isLector ? 'Ver Detalle' : 'Ver / Editar'}</button>
                     </div>
                 </div>
             `}).join('');
@@ -1304,9 +1579,9 @@
         }
 
         function saveProject() {
-            const nombre = document.getElementById('proj-name').value;
-            const pilar = document.getElementById('proj-pilar').value;
-            const iniciativa = document.getElementById('proj-iniciativa').value;
+            const nombre = document.getElementById('proj-name').value.trim();
+            const pilar = document.getElementById('proj-pilar').value.trim();
+            const iniciativa = document.getElementById('proj-iniciativa').value.trim();
             const prioridad = document.getElementById('proj-prioridad').value;
             const status = document.getElementById('proj-status').value;
             
@@ -1329,10 +1604,13 @@
                 }
                 showToast("Proyecto actualizado exitosamente");
             } else {
+                // Si el nombre estaba en la lista de eliminados, lo reactivamos
+                appState.deletedProjects = appState.deletedProjects.filter(p => p !== nombre);
                 appState.data.unshift({
                     proyecto: nombre, pilar, iniciativa, prioridad, status, canales, isLocal: true 
                 });
-                appState.tareas[nombre] = [];
+                applyDigitalTemplate();
+                if (!appState.tareas[nombre]) appState.tareas[nombre] = [];
                 showToast("Nuevo proyecto agregado al portafolio");
             }
             
@@ -1342,9 +1620,66 @@
             applyFilters();    
         }
 
+        // ==========================================
+        // ELIMINACIÓN SEGURA DE PROYECTOS E HITOS
+        // ==========================================
+        function requestDeleteProject(projectName) {
+            const tareasCount = (appState.tareas[projectName] || []).length;
+            appState.pendingDelete = { type: 'project', projectName };
+            document.getElementById('delete-modal-title').innerText = 'Eliminar Proyecto';
+            document.getElementById('delete-modal-message').innerHTML =
+                `¿Estás seguro de que deseas eliminar el proyecto <b>"${escapeHtml(projectName)}"</b>?` +
+                (tareasCount > 0 ? `<br><br>También se eliminarán sus <b>${tareasCount} hitos asociados</b>.` : '') +
+                `<br>Esta acción actualizará el portafolio inmediatamente.`;
+            document.getElementById('deleteConfirmOverlay').style.display = 'flex';
+        }
+
+        function requestDeleteTask(projectName, taskIndex) {
+            const tarea = appState.tareas[projectName] && appState.tareas[projectName][taskIndex];
+            if (!tarea) return;
+            appState.pendingDelete = { type: 'task', projectName, taskIndex };
+            document.getElementById('delete-modal-title').innerText = 'Eliminar Hito';
+            document.getElementById('delete-modal-message').innerHTML =
+                `¿Estás seguro de que deseas eliminar el hito <b>"${escapeHtml(tarea.nombre)}"</b> del proyecto <b>"${escapeHtml(projectName)}"</b>?`;
+            document.getElementById('deleteConfirmOverlay').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteConfirmOverlay').style.display = 'none';
+            appState.pendingDelete = null;
+        }
+
+        function executePendingDelete() {
+            if (!appState.pendingDelete) return;
+            const { type, projectName, taskIndex } = appState.pendingDelete;
+
+            if (type === 'project') {
+                appState.data = appState.data.filter(p => p.proyecto !== projectName);
+                delete appState.tareas[projectName];
+                if (!appState.deletedProjects.includes(projectName)) {
+                    appState.deletedProjects.push(projectName);
+                }
+                saveLocalData();
+                closeDeleteModal();
+                populateFilters();
+                applyFilters();
+                showToast("Proyecto eliminado correctamente");
+            } else if (type === 'task') {
+                if (appState.tareas[projectName] && appState.tareas[projectName][taskIndex] !== undefined) {
+                    appState.tareas[projectName].splice(taskIndex, 1);
+                    saveLocalData();
+                    closeDeleteModal();
+                    renderAllViews();
+                    showToast("Hito eliminado correctamente");
+                } else {
+                    closeDeleteModal();
+                }
+            }
+        }
+
         function exportData(type) {
             const data = appState.filteredData;
-            if(data.length === 0) { showToast("No hay datos para exportar"); return; }
+            if(data.length === 0) { showToast("No hay datos para exportar", true); return; }
             
             let content = '';
             let mime = '';
@@ -1369,7 +1704,7 @@
                 <table border="1" cellpadding="8" cellspacing="0" style="font-family:sans-serif; border-collapse: collapse; width:100%;">
                 <tr style="background-color:#f1f5f9; text-align:left;"><th>Pilar</th><th>Iniciativa</th><th>Proyecto</th><th>Canales</th><th>Prioridad</th><th>Status</th></tr>`;
                 data.forEach(d => {
-                    content += `<tr><td>${d.pilar}</td><td>${d.iniciativa}</td><td>${d.proyecto}</td><td>${d.canales.join(', ')}</td><td>${d.prioridad}</td><td>${d.status}</td></tr>`;
+                    content += `<tr><td>${escapeHtml(d.pilar)}</td><td>${escapeHtml(d.iniciativa)}</td><td>${escapeHtml(d.proyecto)}</td><td>${escapeHtml(d.canales.join(', '))}</td><td>${escapeHtml(d.prioridad)}</td><td>${escapeHtml(d.status)}</td></tr>`;
                 });
                 content += `</table></body></html>`;
                 mime = 'application/msword;charset=utf-8;';
@@ -1379,12 +1714,12 @@
                 <head><meta charset='utf-8'></head><body>`;
                 data.forEach(d => {
                     content += `<div style="page-break-after:always; font-family:sans-serif; padding:50px;">
-                    <h1 style="color:#1e293b; font-size: 32px;">${d.proyecto}</h1>
-                    <h2 style="color:#3b82f6; font-size: 24px;">${d.pilar} | ${d.iniciativa}</h2>
+                    <h1 style="color:#1e293b; font-size: 32px;">${escapeHtml(d.proyecto)}</h1>
+                    <h2 style="color:#3b82f6; font-size: 24px;">${escapeHtml(d.pilar)} | ${escapeHtml(d.iniciativa)}</h2>
                     <ul style="font-size: 20px;">
-                        <li style="margin-bottom:10px;"><b>Status:</b> ${d.status}</li>
-                        <li style="margin-bottom:10px;"><b>Prioridad:</b> ${d.prioridad}</li>
-                        <li style="margin-bottom:10px;"><b>Canales:</b> ${d.canales.join(', ')}</li>
+                        <li style="margin-bottom:10px;"><b>Status:</b> ${escapeHtml(d.status)}</li>
+                        <li style="margin-bottom:10px;"><b>Prioridad:</b> ${escapeHtml(d.prioridad)}</li>
+                        <li style="margin-bottom:10px;"><b>Canales:</b> ${escapeHtml(d.canales.join(', '))}</li>
                     </ul>
                     </div>`;
                 });
@@ -1406,10 +1741,10 @@
                 setTimeout(() => URL.revokeObjectURL(url), 100);
                 
                 document.getElementById('export-list').classList.remove('show');
-                showToast(`Descarga de ${filename} iniciada (Si el navegador lo permite)`);
+                showToast(`Descarga de ${filename} iniciada`);
             } catch (err) {
                 console.error("Error al exportar:", err);
-                showToast("El navegador bloqueó la descarga.");
+                showToast("El navegador bloqueó la descarga.", true);
             }
         }
 
@@ -1425,30 +1760,34 @@
 
             appState.filteredData.forEach(item => {
                 const project = item.proyecto;
+                const safeProjJs = escapeJs(project);
                 const tareas = appState.tareas[project] || [];
                 
                 let tableRows = '';
                 if(tareas.length === 0) {
-                    tableRows = `<tr><td colspan="5" style="text-align: center; color: var(--slate-500); font-style: italic;">No hay hitos agregados. Haz clic en "+ Agregar Hito/Acción" para empezar.</td></tr>`;
+                    tableRows = `<tr><td colspan="${isLector ? 4 : 5}" style="text-align: center; color: var(--slate-500); font-style: italic;">No hay hitos agregados. Haz clic en "+ Agregar Hito/Acción" para empezar.</td></tr>`;
                 } else {
                     tableRows = tareas.map((t, index) => `
                         <tr>
-                            <td style="font-weight: 500;">${t.nombre}</td>
-                            <td>${t.responsable}</td>
-                            <td style="font-size:0.75rem; color:var(--slate-500);">${t.fechaInicio}<br>a ${t.fechaFin}</td>
+                            <td style="font-weight: 500;">${escapeHtml(t.nombre)}</td>
+                            <td>${escapeHtml(t.responsable)}</td>
+                            <td style="font-size:0.75rem; color:var(--slate-500); white-space: nowrap;">${escapeHtml(t.fechaInicio)}<br>a ${escapeHtml(t.fechaFin)}</td>
                             <td>
                                 ${isLector ? 
-                                    `<span style="font-size: 0.8rem; font-weight: 500;">${t.estado}</span>` 
+                                    `<span style="font-size: 0.8rem; font-weight: 500;">${escapeHtml(t.estado)}</span>` 
                                     :
-                                    `<select onchange="actualizarEstadoTarea('${project.replace(/'/g, "\\'")}', ${index}, this.value)" style="padding: 4px; border: 1px solid var(--slate-300); border-radius: 4px; font-size: 0.8rem;">
+                                    `<select onchange="actualizarEstadoTarea('${safeProjJs}', ${index}, this.value)" style="padding: 4px; border: 1px solid var(--slate-300); border-radius: 4px; font-size: 0.8rem;">
                                         <option ${t.estado === 'Backlog' ? 'selected' : ''}>Backlog</option>
                                         <option ${t.estado === 'En Progreso' ? 'selected' : ''}>En Progreso</option>
                                         <option ${t.estado === 'Completado' ? 'selected' : ''}>Completado</option>
                                     </select>`
                                 }
                             </td>
-                            ${isLector ? '' : `<td style="text-align: center;">
-                                <button class="btn-icon" onclick="openTaskModal(${index}, '${project.replace(/'/g, "\\'")}')" title="Editar Tarea">✏️ Editar</button>
+                            ${isLector ? '' : `<td class="actions-cell">
+                                <div class="actions-group">
+                                    <button class="btn-icon" onclick="openTaskModal(${index}, '${safeProjJs}')" title="Editar Hito">✏️ Editar</button>
+                                    <button class="btn-icon btn-icon-danger" onclick="requestDeleteTask('${safeProjJs}', ${index})" title="Eliminar Hito">🗑️ Eliminar</button>
+                                </div>
                             </td>`}
                         </tr>
                     `).join('');
@@ -1458,10 +1797,13 @@
                     <div class="project-card" style="margin-bottom: 32px;">
                         <div class="project-card-header">
                             <div>
-                                <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);">${project}</h3>
-                                <p style="font-size: 0.85rem; color: var(--slate-500); margin-top: 4px;">Pilar: ${item.pilar} | Iniciativa: ${item.iniciativa}</p>
+                                <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);">${escapeHtml(project)}</h3>
+                                <p style="font-size: 0.85rem; color: var(--slate-500); margin-top: 4px;">Pilar: ${escapeHtml(item.pilar)} | Iniciativa: ${escapeHtml(item.iniciativa)}</p>
                             </div>
-                            ${isLector ? '' : `<button class="btn-primary" onclick="openTaskModal(null, '${project.replace(/'/g, "\\'")}')">+ Agregar Hito/Acción</button>`}
+                            ${isLector ? '' : `<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <button class="btn-icon btn-icon-danger" onclick="requestDeleteProject('${safeProjJs}')" title="Eliminar Proyecto">🗑️ Eliminar Proyecto</button>
+                                <button class="btn-primary" onclick="openTaskModal(null, '${safeProjJs}')">+ Agregar Hito/Acción</button>
+                            </div>`}
                         </div>
                         <div style="overflow-x: auto;">
                             <table>
@@ -1485,9 +1827,10 @@
             
             const project = appState.currentProjectForModal;
             if(!project) {
-                alert("Error: Proyecto no definido.");
+                showToast("Error: Proyecto no definido.", true);
                 return;
             }
+            if (!appState.tareas[project]) appState.tareas[project] = [];
             
             const modalTitle = document.querySelector('#taskModalOverlay h3');
             const submitBtn = document.querySelector('#taskModalOverlay button[type="submit"]');
@@ -1528,15 +1871,16 @@
         function saveTask() {
             const project = appState.currentProjectForModal;
             if (!project) return;
+            if (!appState.tareas[project]) appState.tareas[project] = [];
 
-            const nombre = document.getElementById('task-name').value;
-            const responsable = document.getElementById('task-assignee').value;
+            const nombre = document.getElementById('task-name').value.trim();
+            const responsable = document.getElementById('task-assignee').value.trim();
             const fechaInicio = document.getElementById('task-start').value;
             const fechaFin = document.getElementById('task-end').value;
             const estado = document.getElementById('task-status').value;
             
             if(new Date(fechaInicio) > new Date(fechaFin)) {
-                alert("La fecha de fin no puede ser menor a la fecha de inicio.");
+                showToast("La fecha de fin no puede ser menor a la fecha de inicio.", true);
                 return;
             }
             
@@ -1550,19 +1894,22 @@
             
             saveLocalData(); 
             closeTaskModal();
-            renderBacklogTasks();
-            renderRoadmap(); 
+            renderAllViews();
         }
 
         function actualizarEstadoTarea(project, index, nuevoEstado) {
             appState.tareas[project][index].estado = nuevoEstado;
             saveLocalData(); 
+            renderResumen();
+            renderRoadmap();
+            renderCalendar();
             showToast("Estado actualizado");
         }
 
-        function switchView(viewId, title, subtitle) {
+        function switchView(viewId, title, subtitle, btnElement = null) {
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            const activeBtn = btnElement || document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
             document.getElementById('header-title').innerText = title;
             document.getElementById('header-subtitle').innerText = subtitle;
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
@@ -1589,8 +1936,8 @@
             }
             list.innerHTML = appState.editors.map(email => `
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid var(--slate-100); font-size: 0.85rem;">
-                    <span style="font-weight: 500; color: var(--slate-700);">${email}</span>
-                    <button class="btn-icon" style="color: var(--red-500); border-color: transparent; font-size: 0.75rem;" onclick="removeEditor('${email}')" title="Quitar acceso">Eliminar</button>
+                    <span style="font-weight: 500; color: var(--slate-700);">${escapeHtml(email)}</span>
+                    <button class="btn-icon btn-icon-danger" style="border-color: transparent; font-size: 0.75rem;" onclick="removeEditor('${escapeJs(email)}')" title="Quitar acceso">Eliminar</button>
                 </div>
             `).join('');
         }
@@ -1600,15 +1947,15 @@
             const email = input.value.trim().toLowerCase();
             
             if (!email || !email.endsWith('@latinka.com.pe')) {
-                alert("Por favor, ingresa un correo válido que termine en @latinka.com.pe");
+                showToast("Ingresa un correo válido que termine en @latinka.com.pe", true);
                 return;
             }
             if (email === 'admin@latinka.com.pe') {
-                alert("El admin ya tiene control total por defecto.");
+                showToast("El admin ya tiene control total por defecto.", true);
                 return;
             }
             if (appState.editors.includes(email)) {
-                alert("Este correo ya está registrado como editor.");
+                showToast("Este correo ya está registrado como editor.", true);
                 return;
             }
 
@@ -1676,7 +2023,7 @@
                 showToast('Plantilla CSV descargada con éxito');
             } catch (err) {
                 console.error('Error al descargar plantilla:', err);
-                showToast('No se pudo iniciar la descarga de la plantilla');
+                showToast('No se pudo iniciar la descarga de la plantilla', true);
             }
         }
 
@@ -1696,7 +2043,6 @@
             }
         }
 
-        // Parser robusto para líneas CSV que soporta comillas y delimitadores ',' o ';'
         function parseCSVLine(line, delimiter) {
             const result = [];
             let current = '';
@@ -1742,14 +2088,13 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
-                    const text = e.target.result.replace(/^\uFEFF/, ''); // Limpiar BOM
+                    const text = e.target.result.replace(/^\uFEFF/, '');
                     const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
 
                     if (lines.length < 2) {
                         throw new Error('El archivo no contiene filas de datos debajo de los encabezados.');
                     }
 
-                    // Auto-detectar delimitador (Excel LATAM usa ';', Google Sheets usa ',')
                     const headerLine = lines[0];
                     const delimiter = (headerLine.split(';').length > headerLine.split(',').length) ? ';' : ',';
 
@@ -1759,7 +2104,7 @@
 
                     for (let i = 1; i < lines.length; i++) {
                         const cols = parseCSVLine(lines[i], delimiter);
-                        if (cols.length < 3 || !cols[2]) continue; // Requiere al menos Pilar, Iniciativa, Proyecto
+                        if (cols.length < 3 || !cols[2]) continue;
 
                         const pilar = cols[0] || 'Sin Pilar';
                         const iniciativa = cols[1] || 'Sin Iniciativa';
@@ -1773,7 +2118,6 @@
                             continue;
                         }
 
-                        // Parsear múltiples canales separados por '/', '|' o ','
                         const canales = rawCanales
                             .split(/[\/|,]/)
                             .map(c => c.trim())
@@ -1807,7 +2151,6 @@
                         return;
                     }
 
-                    // Mostrar resumen y vista previa
                     feedback.style.display = 'block';
                     feedback.style.background = '#d1fae5';
                     feedback.style.color = '#065f46';
@@ -1816,10 +2159,10 @@
 
                     previewBody.innerHTML = validNewProjects.slice(0, 5).map(p => `
                         <tr>
-                            <td style="padding: 8px 10px; font-weight: 600;">${p.proyecto}</td>
-                            <td style="padding: 8px 10px;">${p.pilar}</td>
-                            <td style="padding: 8px 10px;">${p.canales.join(', ')}</td>
-                            <td style="padding: 8px 10px;">${p.status}</td>
+                            <td style="padding: 8px 10px; font-weight: 600;">${escapeHtml(p.proyecto)}</td>
+                            <td style="padding: 8px 10px;">${escapeHtml(p.pilar)}</td>
+                            <td style="padding: 8px 10px;">${escapeHtml(p.canales.join(', '))}</td>
+                            <td style="padding: 8px 10px;">${escapeHtml(p.status)}</td>
                         </tr>
                     `).join('');
 
@@ -1832,7 +2175,7 @@
                     feedback.style.display = 'block';
                     feedback.style.background = '#fee2e2';
                     feedback.style.color = '#991b1b';
-                    feedback.innerHTML = `❌ Error al leer el archivo: ${err.message}`;
+                    feedback.innerHTML = `❌ Error al leer el archivo: ${escapeHtml(err.message)}`;
                     previewContainer.style.display = 'none';
                     confirmBtn.disabled = true;
                 }
@@ -1844,16 +2187,15 @@
             if (batchParsedProjects.length === 0) return;
 
             const count = batchParsedProjects.length;
-            // Insertar al inicio del portafolio para visibilidad inmediata
             batchParsedProjects.reverse().forEach(proj => {
+                appState.deletedProjects = appState.deletedProjects.filter(p => p !== proj.proyecto);
                 appState.data.unshift(proj);
-                if (!appState.tareas[proj.proyecto]) {
-                    appState.tareas[proj.proyecto] = [];
-                }
             });
 
-            // Aplicar plantilla de 10 hitos a los nuevos proyectos del canal Digital
             applyDigitalTemplate();
+            appState.data.forEach(p => {
+                if (!appState.tareas[p.proyecto]) appState.tareas[p.proyecto] = [];
+            });
             saveLocalData();
             closeBatchModal();
             populateFilters();
